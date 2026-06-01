@@ -1,0 +1,75 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(to right, #14213d, #000814);
+  padding: 40px;
+  color: white;
+}
+
+.dashboard-card {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-title {
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.dashboard-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.add-admin-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #00d4ff;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logout-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: red;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.user-title {
+  color: #4de3ff;
+  margin-bottom: 20px;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.user-table th {
+  background: #14b8d4;
+  padding: 18px;
+  color: black;
+}
+
+.user-table td {
+  padding: 18px;
+  border-bottom: 1px solid #2d3748;
+}
+
+.loading-text {
+  text-align: center;
+}

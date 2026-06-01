@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.register-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #081229, #10264d, #081229);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 500px;
+
+  background: rgba(20, 30, 50, 0.95);
+
+  padding: 40px;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.2),
+    0 0 50px rgba(0, 0, 0, 0.4);
+
+  backdrop-filter: blur(10px);
+}
+
+.register-title {
+  text-align: center;
+  color: white;
+  font-size: 55px;
+  margin-bottom: 35px;
+  font-weight: bold;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.register-input {
+  width: 100%;
+  height: 65px;
+
+  border-radius: 50px;
+
+  border: 3px solid rgba(255, 255, 255, 0.9);
+
+  background: transparent;
+
+  padding: 0 25px;
+
+  font-size: 28px;
+
+  color: white;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.register-input:focus {
+  border-color: #53e3ff;
+
+  box-shadow: 0 0 10px rgba(83, 227, 255, 0.5);
+}
+
+.register-input::placeholder {
+  color: #e0e0e0;
+}
+
+.register-btn {
+  width: 100%;
+  height: 70px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  background: #5fd5ea;
+
+  color: black;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 15px;
+
+  transition: 0.3s;
+}
+
+.register-btn:hover {
+  transform: scale(1.02);
+
+  background: #43c8e0;
+}
+
+.admin-btn {
+  width: 100%;
+  height: 70px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  background: white;
+
+  color: black;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 18px;
+
+  transition: 0.3s;
+}
+
+.admin-btn:hover {
+  transform: scale(1.02);
+}
+
+.login-link {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: #53e3ff;
+
+  font-size: 22px;
+}
+
+.login-link a {
+  color: #53e3ff;
+
+  text-decoration: none;
+
+  font-weight: bold;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.error-text {
+  color: #ff6b6b;
+
+  margin-top: 8px;
+
+  margin-left: 10px;
+
+  font-size: 16px;
+}
+
+select.register-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-color: #0f1d44;
+  color: white;
+  font-size: 18px;
+}
+
+select.register-input option {
+  background: #0f1d44;
+  color: white;
+}
+
+@media screen and (max-width: 600px) {
+  .register-card {
+    padding: 25px;
+  }
+
+  .register-title {
+    font-size: 40px;
+  }
+
+  .register-input {
+    height: 58px;
+    font-size: 20px;
+  }
+
+  .register-btn,
+  .admin-btn {
+    height: 60px;
+    font-size: 20px;
+  }
+}
