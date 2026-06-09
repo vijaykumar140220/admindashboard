@@ -1,75 +1,198 @@
+/* Container Layout Setup */
 .dashboard-container {
   min-height: 100vh;
-  background: linear-gradient(to right, #14213d, #000814);
-  padding: 40px;
-  color: white;
+  background-color: #f8f9fa; /* Sleek light grey outer canvas background */
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Centralized Crisp White Surface Card */
 .dashboard-card {
-  background: rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 1200px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
   padding: 30px;
-  border-radius: 20px;
-  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.5);
 }
 
+/* Header Sections Control Layout */
 .dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  border-bottom: 2px solid #f1f3f5;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .dashboard-title {
-  font-size: 50px;
-  font-weight: bold;
+  font-size: 28px;
+  font-weight: 800;
+  color: #212529; /* Dark dark typography accent */
+  margin: 0;
+  letter-spacing: 0.5px;
 }
 
 .dashboard-buttons {
   display: flex;
-  gap: 15px;
+  gap: 12px;
 }
 
+/* Top Section Action Components */
 .add-admin-btn {
-  padding: 12px 20px;
+  background-color: #0dcaf0; /* Vivid bright blue-cyan */
+  color: #ffffff;
   border: none;
-  border-radius: 10px;
-  background: #00d4ff;
-  color: black;
-  font-weight: bold;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-admin-btn:hover {
+  background-color: #0bacce;
 }
 
 .logout-btn {
-  padding: 12px 20px;
+  background-color: #dc3545; /* Clean Bootstrap warning red */
+  color: #ffffff;
   border: none;
-  border-radius: 10px;
-  background: red;
-  color: white;
-  font-weight: bold;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #bb2d3b;
 }
 
 .user-title {
-  color: #4de3ff;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0dcaf0; /* Mapped to match dashboard accent color scheme */
   margin-bottom: 20px;
+}
+
+/* Table Presentation & Grid Framework Layers */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
 }
 
 .user-table {
   width: 100%;
   border-collapse: collapse;
+  text-align: left;
+  vertical-align: middle;
 }
 
 .user-table th {
-  background: #14b8d4;
-  padding: 18px;
-  color: black;
+  background-color: #0dcaf0; /* Header blocks accent matching preview */
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  letter-spacing: 0.3px;
+}
+
+.user-table th:first-child {
+  border-top-left-radius: 6px;
+}
+
+.user-table th:last-child {
+  border-top-right-radius: 6px;
 }
 
 .user-table td {
-  padding: 18px;
-  border-bottom: 1px solid #2d3748;
+  padding: 16px;
+  font-size: 14px;
+  color: #495057;
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* Focused Row Selection Effects */
+.user-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #212529;
+}
+
+.user-email {
+  color: #6c757d;
+}
+
+/* User System Role Badge Elements */
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Dynamic Class Color Mappings */
+.role-badge.user {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.role-badge.admin {
+  background-color: rgba(13, 202, 240, 0.15);
+  color: #0bacce;
+}
+
+.created-date {
+  color: #6c757d;
+}
+
+/* Inline Grid Delete Action Row Button */
+.delete-btn {
+  background: transparent;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #dc3545;
+  color: #ffffff;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Loading Module Blocks */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0;
 }
 
 .loading-text {
-  text-align: center;
+  color: #6c757d;
+  font-size: 16px;
+  font-weight: 500;
 }

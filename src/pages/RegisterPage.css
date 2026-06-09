@@ -177,6 +177,33 @@ select.register-input option {
   background: #0f1d44;
   color: white;
 }
+.register-wrapper {
+  background-color: #f8f9fa !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0b5ed7 0%, #084298 100%);
+}
+
+.invalid-feedback {
+  font-size: 0.825rem;
+  font-weight: 500;
+}
 
 @media screen and (max-width: 600px) {
   .register-card {

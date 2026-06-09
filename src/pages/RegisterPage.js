@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
-
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./RegisterPage.css";
 
 const validationSchema = yup.object({
@@ -33,30 +33,30 @@ const validationSchema = yup.object({
       /[!@#$%^&*(),.?":{}|<>]/,
       "Password must contain one special character",
     ),
-  password: yup
+
+  confirmPassword: yup
     .string()
-    .required("Password is required")
-    .matches(
-      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/,
-      "Password must contain minimum 8 characters, uppercase letter, lowercase letter, number, and special character",
-    ),
+    .required("Confirm Password is required")
+    .oneOf([yup.ref("password"), null], "Passwords do not match"),
 
   role: yup.string().required("Role is required"),
 });
 
 const RegisterPage = () => {
   const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
+    confirmPassword: "",
     role: "admin",
   });
 
   const [errors, setErrors] = useState({});
 
-  const handleChange = async (e) => {
+  const handleChange = (e) => {
     let { name, value } = e.target;
 
     if (name === "email") {
@@ -68,26 +68,17 @@ const RegisterPage = () => {
       [name]: value,
     }));
 
-    try {
-      await validationSchema.validateAt(name, {
-        ...formData,
-        [name]: value,
-      });
-
+    if (errors[name]) {
       setErrors((prev) => ({
         ...prev,
         [name]: "",
-      }));
-    } catch (error) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: error.message,
       }));
     }
   };
 
   const handleRegister = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     try {
       await validationSchema.validate(formData, {
@@ -95,113 +86,147 @@ const RegisterPage = () => {
       });
 
       setErrors({});
+      setIsSubmitting(true);
+
+      const { confirmPassword, ...submitData } = formData;
+
+      const loadToast = toast.loading("Processing registration...");
 
       const res = await axios.post(
         "http://localhost:5000/auth/register",
-        formData,
+        submitData,
       );
 
+      toast.dismiss(loadToast);
       console.log(res.data);
+      
+      navigate("/admin");
 
-      toast.success("Admin Registered Successfully");
-
-      setTimeout(() => {
-        navigate("/admin");
-      }, 1500);
     } catch (err) {
+      setIsSubmitting(false);
+      toast.dismiss();
+
       if (err.name === "ValidationError") {
         let validationErrors = {};
-
         err.inner.forEach((error) => {
           validationErrors[error.path] = error.message;
         });
-
         setErrors(validationErrors);
-
         return;
       }
 
       console.log(err);
-
       if (err.response) {
-        toast.error(err.response.data.message);
+        toast.error(err.response.data.message || "Registration Failed");
       } else {
         toast.error("Server Error");
       }
     }
   };
 
-  const handleAdminPage = () => {
-    navigate("/admin");
-  };
-
   return (
-    <div className="register-container">
+    <div className="register-wrapper min-vh-100 d-flex align-items-center justify-content-center" style={{ background: "#f3f4f6" }}>
       <Toaster position="top-center" />
 
-      <div className="register-card">
-        <h1 className="register-title">REGISTER</h1>
-
-        <form onSubmit={handleRegister}>
-          <div className="input-group">
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter UserName"
-              className="register-input"
-              value={formData.name}
-              onChange={handleChange}
-            />
-
-            {errors.name && <p className="error-text">{errors.name}</p>}
+      <div className="card shadow-lg border-0 rounded-4" style={{ width: "100%", maxWidth: "500px", background: "#ffffff" }}>
+        <div className="card-body p-5">
+          
+          <div className="text-center mb-4">
+            <h2 className="fw-bold text-primary tracking-wide">CREATE AN ACCOUNT</h2>
           </div>
 
-          <div className="input-group">
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter Email"
-              className="register-input"
-              value={formData.email}
-              onChange={handleChange}
-            />
+          <form onSubmit={handleRegister}>
+            
+            <div className="mb-3">
+              <label className="form-label fw-semibold small text-secondary">Username</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter UserName"
+                className={`form-control form-control-lg ${errors.name ? 'is-invalid' : ''}`}
+                value={formData.name}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              />
+              {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+            </div>
 
-            {errors.email && <p className="error-text">{errors.email}</p>}
-          </div>
+            <div className="mb-3">
+              <label className="form-label fw-semibold small text-secondary">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                className={`form-control form-control-lg ${errors.email ? 'is-invalid' : ''}`}
+                value={formData.email}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              />
+              {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+            </div>
 
-          <div className="input-group">
-            <input
-              type="password"
-              name="password"
-              placeholder="Enter Password"
-              className="register-input"
-              value={formData.password}
-              onChange={handleChange}
-            />
+            <div className="mb-3">
+              <label className="form-label fw-semibold small text-secondary">Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                className={`form-control form-control-lg ${errors.password ? 'is-invalid' : ''}`}
+                value={formData.password}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              />
+              {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+            </div>
 
-            {errors.password && <p className="error-text">{errors.password}</p>}
-          </div>
+            <div className="mb-3">
+              <label className="form-label fw-semibold small text-secondary">Confirm Password</label>
+              <input
+                type="password"
+                name="confirmPassword"
+                placeholder="Retype Password"
+                className={`form-control form-control-lg ${errors.confirmPassword ? 'is-invalid' : ''}`}
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              />
+              {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
+            </div>
 
-          <div className="input-group">
-            <select
-              name="role"
-              className="register-input"
-              value={formData.role}
-              onChange={handleChange}
-            >
-              <option value="admin">Admin</option>
-              <option value="user">User</option>
-            </select>
-          </div>
+            <div className="mb-4">
+              <label className="form-label fw-semibold small text-secondary">System Role</label>
+              <select
+                name="role"
+                className="form-select form-select-lg"
+                value={formData.role}
+                onChange={handleChange}
+                disabled={isSubmitting}
+              >
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+              </select>
+            </div>
 
-          <button type="submit" className="register-btn">
-            Register
-          </button>
+            <div className="d-grid gap-2 pt-2">
+              <button 
+                type="submit" 
+                className="btn btn-primary btn-lg fw-bold rounded-3 shadow-sm py-2"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Registering..." : "Register"}
+              </button>
+              <button 
+                type="button" 
+                className="btn btn-outline-secondary fw-semibold rounded-3 py-2" 
+                onClick={() => navigate("/admin")}
+                disabled={isSubmitting}
+              >
+                Go to Admin Page
+              </button>
+            </div>
 
-          <button type="button" className="admin-btn" onClick={handleAdminPage}>
-            Admin Page
-          </button>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );
